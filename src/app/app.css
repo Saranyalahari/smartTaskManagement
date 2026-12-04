@@ -1,0 +1,42 @@
+/* Routing */ 
+.header {
+  /* border-bottom: 2px solid #6b7280; /* border-b-2, border-gray-500 */
+  padding-top: 1rem;                /* py-4 (16px) */
+  padding-bottom: 1rem;             /* py-4 (16px) */
+  text-align: center; 
+  display: block;           
+}
+
+
+h1{
+  text-align: center;
+  font-size: 1.875rem;              /* text-3xl (30px) */
+  line-height: 2.25rem;             /* text-3xl (36px) */
+  color: #1d4ed8;                   /* text-blue-700 */
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; /* font-mono */
+}
+
+ul {
+  display: flex;
+  list-style: none;
+  gap: 2.5rem; /* 40px */
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 1.25rem; /* 20px */
+  line-height: 1.75rem; /* 28px */
+}
+
+/* More specific so it overrides default link colors */
+/* Default state for all nav links */
+.header a {
+  color: #333;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-bottom: 2px solid transparent;
+  font-weight: normal;
+}
+
+/* Active state */
+.header a.active-link {
+  color: #1976d2;
+  font-weight: bold; /* Use bold or 700 for clearer contrast in monospace fonts */
+}

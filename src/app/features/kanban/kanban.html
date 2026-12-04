@@ -1,0 +1,59 @@
+<div class="kanban-wrapper">
+  <div class="kanban-toolbar">
+    <button class="btn-filter"><span>⚙</span> Filter</button>
+    <button class="btn-add-new"><span>+</span> Add New</button>
+  </div>
+
+  <div class="board-columns">
+    <!-- Loop through the 3 columns -->
+    <section class="kanban-col" *ngFor="let col of [
+      { key: 'todo', label: 'To Do' },
+      { key: 'inprogress', label: 'In Progress' },
+      { key: 'done', label: 'Done' }
+    ]">
+      <div class="col-header">
+        <h3>{{ col.label }} ({{ getTasksByStatus($any(col.key)).length }})</h3>
+      </div>
+
+      <div class="card-list">
+        <article class="task-card" *ngFor="let task of getTasksByStatus($any(col.key))">
+          <div class="card-top">
+            <div class="badges">
+              <span class="cat-badge" [ngClass]="task.category.toLowerCase()">{{ task.category }}</span>
+              <span class="priority" [ngClass]="task.priority.toLowerCase()">● {{ task.priority }}</span>
+            </div>
+
+            <div class="top-actions">
+              <span class="star-icon" *ngIf="task.isFavorite">★</span>
+              <!-- Click three dots to toggle menu for THIS task -->
+              <button class="menu-dots" (click)="toggleMenu(task.id, $event)">•••</button>
+            </div>
+          </div>
+
+          <h4 class="task-title">{{ task.title }}</h4>
+
+          <div class="card-footer">
+            <div class="meta">
+              <span>🕒 {{ task.dueDate }}</span>
+              <span *ngIf="task.attachments">📎 {{ task.attachments }}</span>
+            </div>
+          </div>
+
+          <!-- Hidden by default; appears ONLY when this task's three dots are clicked -->
+          <div class="context-menu" *ngIf="activeMenuTaskId === task.id" (click)="$event.stopPropagation()">
+            <button (click)="editTask(task)"><span>✎</span> Edit Task</button>
+            <button (click)="markAsDone(task)"><span>✓</span> Mark as Done</button>
+            <button (click)="toggleFavorite(task)">
+              <span>☆</span> {{ task.isFavorite ? 'Remove favorite' : 'Add to favorites' }}
+            </button>
+            <button (click)="archiveTask(task)"><span>▣</span> Archive</button>
+            <div class="menu-divider"></div>
+            <button class="danger" (click)="deleteTask(task)"><span>🗑</span> Delete Task</button>
+          </div>
+        </article>
+
+        <button class="btn-col-add" *ngIf="col.key !== 'done'">+ Add a task</button>
+      </div>
+    </section>
+  </div>
+</div>

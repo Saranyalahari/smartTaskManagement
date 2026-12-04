@@ -1,0 +1,136 @@
+<div class="dashboard-wrapper">
+  <div class="dashboard-header">
+    <h2> At a Glance</h2>
+    <button class="quick-add-btn" routerLink="/taskForm">+ Quick Add Task</button>
+  </div>
+  
+  
+  <section class="stats-row">
+    <div class="stat-card">
+      <span class="stat-label">Total Tasks</span>
+      <strong class="stat-num">ADD A FUNCTION</strong>
+    </div>
+    <div class="stat-card completed">
+      <span class="stat-label">Completed</span>
+      <strong class="stat-num">ADD A FUNCTION</strong>
+    </div>
+    <div class="stat-card pending">
+      <span class="stat-label">Pending</span>
+      <strong class="stat-num">ADD A FUNCTION</strong>
+    </div>
+    <div class="stat-card overdue">
+      <span class="stat-label">Overdue</span>
+      <strong class="stat-num">ADD A FUNCTION</strong>
+    </div>
+  </section>
+
+  <!-- Row 2 & Row 3: Two-Column Grid -->
+  <div class="main-grid">
+    <!-- Productivity Chart -->
+    <section class="card chart-card">
+      <div class="card-header">
+        <h3>Weekly Progress overview</h3>
+      </div>
+      <!-- how many tasks were marked as completed on each day of the current week -->
+      <div class="weekly-chart"> 
+        <div class="bar-col">
+          <div class="bar"></div>
+          <span>Mon</span>
+        </div>
+        <div class="bar-col"><div class="bar"></div><span>Tue</span></div>
+        <div class="bar-col"><div class="bar"></div><span>Wed</span></div>
+        <div class="bar-col"><div class="bar"></div><span>Thu</span></div>
+        <div class="bar-col"><div class="bar"></div><span>Fri</span></div>
+        <div class="bar-col"><div class="bar"></div><span>Sat</span></div>
+        <div class="bar-col"><div class="bar"></div><span>Sun</span></div>
+      </div>
+    </section>
+
+    <!-- Row 2 - Right: Upcoming Deadlines -->
+    <section class="card deadlines-card">
+      <div class="card-header">
+        <h3><b>Upcoming Deadlines</b></h3>
+      </div>
+      <!-- Uses for to display upcoming deadlines -->
+      <!-- <ul class="task-list">
+        <li>
+          <div class="task-info">
+            <strong>Submit Sprint Report</strong>
+            <small>Due Today, 5:00 PM</small>
+          </div>
+          <span class="pill urgent">High</span>
+        </li>
+        <li>
+          <div class="task-info">
+            <strong>Client UI Review</strong>
+            <small>Due Tomorrow</small>
+          </div>
+          <span class="pill warning">Medium</span>
+        </li>
+        <li>
+          <div class="task-info">
+            <strong>Update API Docs</strong>
+            <small>Due Dec 6</small>
+          </div>
+          <span class="pill normal">Low</span>
+        </li>
+      </ul> -->
+    </section>
+
+    <!-- Row 3 - Left: Recent Tasks -->
+    <section class="card recent-card">
+      <div class="card-header">
+        <h3>Recent Tasks</h3>
+        <a routerLink="/taskList" class="view-link">View All</a>
+      </div>
+      <!-- <ul class="task-list">
+        <li>
+          <div class="task-info">
+            <strong>Fix login validation bug</strong>
+            <small>Updated 10 mins ago</small>
+          </div>
+          <span class="status done">Completed</span>
+        </li>
+        <li>
+          <div class="task-info">
+            <strong>Design dashboard cards</strong>
+            <small>Created 1 hour ago</small>
+          </div>
+          <span class="status progress">In Progress</span>
+        </li>
+        <li>
+          <div class="task-info">
+            <strong>Setup calendar route</strong>
+            <small>Updated yesterday</small>
+          </div>
+          <span class="status pending-tag">Pending</span>
+        </li>
+      </ul> -->
+    </section>
+
+    <!-- Row 3 - Right: Productivity Summary -->
+    <section class="card summary-card">
+      <div class="card-header">
+        <h3>Productivity Summary</h3>
+      </div>
+      <div class="summary-body">
+        <div class="progress-ring">
+          <div class="ring-inner">
+            <strong>67%</strong>
+            <small>Completed</small>
+          </div>
+        </div>
+        <div class="goal-details">
+          <div class="goal-row">
+            <span>Daily Goal</span>
+            <strong>4 / 6 tasks</strong>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 67%;"></div>
+          </div>
+          <p class="goal-note">2 more tasks to hit today's target!</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
