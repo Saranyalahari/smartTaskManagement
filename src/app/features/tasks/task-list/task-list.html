@@ -21,7 +21,7 @@
         <option value="Done">Done</option>
       </select>
 
-      <button class="btn-primary" routerLink="/taskForm">+ New Task</button>
+      <button class="btn-primary" routerLink="/taskForm"> New Task</button>
     </div>
   </div>
 
@@ -46,7 +46,7 @@
         <tbody>
           <tr *ngFor="let task of filteredTasks; let i = index">
             <!-- Sequential ID starting from 1 -->
-            <td class="id-col">#{{ i + 1 }}</td>
+            <td class="id-col">{{ i + 1 }}</td>
             <td class="title-col">{{ task.title }}</td>
             <td class="desc-col" [title]="task.description">{{ task.description }}</td>
             <td>
@@ -65,7 +65,7 @@
                 [ngClass]="{
                   'todo': task.status === 'To Do',
                   'progress': task.status === 'In Progress',
-                  'done': task.status === 'Done'
+                  'done': task.status === 'Completed'
                 }"
               >
                 {{ task.status }}
@@ -75,8 +75,8 @@
             <td class="date-col">{{ task.createdAt }}</td>
             <td class="date-col">{{ task.completedAt || '—' }}</td>
             <td class="actions-col">
-              <button class="action-btn edit" title="Edit">✎</button>
-              <button class="action-btn delete" title="Delete" (click)="deleteTask(task.taskId)">🗑</button>
+              <button class="action-btn edit" title="Edit" routerLink="/taskForm">✎</button>
+              <button class="action-btn delete" title="Delete" (click)="deleteTask(task.id)">🗑</button>
             </td>
           </tr>
 

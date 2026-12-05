@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { inject } from '@angular/core';
+import { AuthService } from '../../../core/services/auth';
 
 @Component({
   imports: [ ],
@@ -10,6 +11,7 @@ import { inject } from '@angular/core';
 })
 export class Register {
   private router=inject(Router);
+  
   onRegister(){
     this.router.navigate(['/login'])
   }

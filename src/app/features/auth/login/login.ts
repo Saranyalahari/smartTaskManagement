@@ -20,4 +20,8 @@ export class Login {
     // API call to validate user
     this.router.navigateByUrl('/register');
   }
+
+  ForgotPassword(){
+    this.router.navigateByUrl('/forgot-password')
+  }
 }

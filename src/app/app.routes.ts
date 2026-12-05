@@ -9,6 +9,7 @@ import { TaskForm } from './features/tasks/task-form/task-form';
 import { TaskList } from './features/tasks/task-list/task-list';
 import { Layout } from './core/layout/layout';
 import { Settings } from './features/settings/settings';
+import { ForgotPassword } from './features/auth/forgot-password/forgot-password';
 
 export const routes: Routes = [
   {
@@ -20,6 +21,9 @@ export const routes: Routes = [
     path: 'login',
     component: Login
   },
+  { 
+    path: 'forgot-password', 
+    component: ForgotPassword },
   {
     path: 'register',
     component: Register
@@ -36,5 +40,9 @@ export const routes: Routes = [
       { path: 'analytics', component: Analytics },
       { path: 'settings', component: Settings }
     ]
+  },
+  {
+    path: '**',
+    redirectTo: 'login'
   }
 ];

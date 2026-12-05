@@ -93,3 +93,27 @@
 .btn:hover {
     background-color: #649061;
 }
+
+.password-field {
+  margin-bottom: 0.5rem;
+}
+
+.forgot-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  width: 98%;
+  margin-bottom: 1.5rem;
+}
+
+.forgot-link {
+  color: #64906c;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.forgot-link:hover {
+  color: #4a6e51;
+  text-decoration: underline;
+}
